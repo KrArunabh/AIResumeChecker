@@ -14,7 +14,7 @@ function errorHandler(err,req,res,next){
     if(err.name=== "ValidationError" && err.errors){
         status=400;
         details=Object.fromEntries(
-            Object.entries(err.erros).map(([k,v])=>[k,v.message])
+            Object.entries(err.errors).map(([k,v])=>[k,v.message])
         );
         message="Validation failed";
     }else if(err.name==="CastError"){
@@ -24,7 +24,7 @@ function errorHandler(err,req,res,next){
         status=409;
         message="Duplicate Key";
         details=err.keyValue;
-    }else if(err.name="ZodError"){
+    }else if(err.name==="ZodError"){
         status=400;
         message="Validation failed";
         details=err.issues;
