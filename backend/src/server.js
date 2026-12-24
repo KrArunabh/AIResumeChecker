@@ -1,7 +1,8 @@
 const express= require("express");
 const cors=require("cors");
 const cookieParser=require("cookie-parser");
-const morgan=require("morgan");
+
+const morgan=require("morgan"); // a small middleware library whose sole job is to log each HTTP request passing thru the express pipeline
 
 const env=require("./config/env");
 const {connectDB}=require("./config/db");
@@ -20,9 +21,14 @@ app.use(
     })
 );
 
+//data arrives as raw text(json).This middleware will convert it into a useable object
 app.use(express.json({ limit:"1mb"}));
+//smilarly for HTML form data
 app.use(express.urlencoded({extended:true,limit:"1mb"}));
+//turn the cookie text in the request into an object
 app.use(cookieParser());
+
+//this line logs the incoming requests in the terminal during devlopment mode and during production it skips the morgan middleware
 if(!env.isProd) app.use(morgan("dev"))
 
 app.use("/api/health",healthRouter);
@@ -44,11 +50,13 @@ async function start(){
     }
 }
 
+
+//run if the promise fails and nobody handles it
 process.on("unhandledRejection",(reason)=>{
     console.error("Unhandled rejection:",reason);
 });
 
-start();
+start();  //actually call the function
 
 
 module.exports=app;
