@@ -10,6 +10,7 @@ const {notFound,errorHandler}=require("./middleware/errorHandler");
 
 
 const healthRouter= require("./routes/health");
+const authRouter= require("./routes/auth");
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use(cookieParser());
 if(!env.isProd) app.use(morgan("dev"))
 
 app.use("/api/health",healthRouter);
+app.use("/api/auth",authRouter);
 
 
 
