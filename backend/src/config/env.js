@@ -30,6 +30,6 @@ module.exports = {
     .map((o) => o.trim()) //remove spaces from both end for each item
     .filter(Boolean), //filter only keeps items that are true and Boolean is an inbuilt function that converts a value into true or false , an empty string becomes false;
   geminiApiKey: process.env.GEMINI_API_KEY || "",
-  geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+  geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
   isProd: process.env.NODE_ENV === "production",
 };
